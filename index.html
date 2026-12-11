@@ -161,6 +161,8 @@ html:has(.story[open]){overflow:hidden}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0 4px}
 .gallery figure,.feat{margin:0}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+.gallery.tall{grid-template-columns:repeat(2,1fr)}
+.gallery.tall img{height:auto;aspect-ratio:1/1.9;object-position:50% 0;border:1px solid var(--line)}
 .feat{margin:0 0 16px}
 .feat img{width:100%;border-radius:16px;display:block}
 .sbody figcaption{font-size:12.5px;color:var(--soft);margin-top:7px}
@@ -245,7 +247,7 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
       <div class="n">2</div>
       <div class="when">Dec 2025 – Present · Remote</div>
       <h3 class="co"><img src="handshake.png" alt="" width="40" height="40" class="sq">Handshake AI</h3>
-      <p><b class="rt">AI Trainer (contract).</b> 400+ LLM training tasks across conversation, image analysis and prompt correction. I rank and rewrite model answers using RLHF guidelines and flag hallucinations, bias and factual errors.</p>
+      <p><b class="rt">AI Trainer (contract).</b> 1,000+ LLM training tasks and 579 hours across conversation, image analysis and prompt correction. I rank and rewrite model answers using RLHF guidelines and flag hallucinations, bias and factual errors.</p>
       <span class="tagc">Model Validation Expert 2</span>
       <span class="more">Read my story <span aria-hidden="true">→</span></span>
     </a>
@@ -401,10 +403,15 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
 <template id="t-handshake">
   <div class="shead"><img src="handshake.png" alt="" class="sq"><div><div class="k">Chapter 2 · Dec 2025 – Present · Remote</div><h3 id="storyT">Handshake AI</h3></div></div>
   <p class="srole">AI Trainer (contract) · Model Validation Expert 2</p>
-  <div class="stats"><div class="stat"><b>400+</b><span>LLM training tasks</span></div><div class="stat"><b>RLHF</b><span>ranking and rewriting</span></div><div class="stat"><b>Expert 2</b><span>model validation</span></div></div>
+  <div class="stats"><div class="stat"><b>1,017</b><span>tasks submitted</span></div><div class="stat"><b>579</b><span>hours of work</span></div><div class="stat"><b>Expert 2</b><span>model validation</span></div></div>
   <h4>The story</h4>
-  <p>At Handshake AI I help train large language models. I've completed more than 400 training tasks across conversation, image analysis and prompt correction.</p>
+  <p>At Handshake AI I help train large language models. So far I've submitted 1,017 training tasks and put in 579 hours of work across conversation, image analysis and prompt correction.</p>
   <p>It gives me an inside look at how models are trained and evaluated, and I bring that into the apps I build.</p>
+  <h4>My year in numbers</h4>
+  <div class="gallery tall">
+    <figure><img src="handshake-hours.webp" alt="Handshake year-in-review card: You put in 579 hours of work, about 13 round-the-world flights. You're part of 3,277 Fellows who made it this far." loading="lazy" width="826" height="1600"><figcaption>579 hours, one of 3,277 Fellows to get this far</figcaption></figure>
+    <figure><img src="handshake-tasks.webp" alt="Handshake year-in-review card: You submitted 1,017 tasks, like climbing 56 floors of the Empire State Building. You're part of 6,873 Fellows who made it this far up." loading="lazy" width="857" height="1600"><figcaption>1,017 tasks, one of 6,873 Fellows to get this far</figcaption></figure>
+  </div>
   <h4>What I do</h4>
   <ul><li>Rank and rewrite model answers using RLHF guidelines</li><li>Flag hallucinations, bias and factual errors</li><li>Earned the Model Validation Expert 2 certification</li></ul>
 </template>
