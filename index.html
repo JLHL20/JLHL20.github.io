@@ -47,6 +47,10 @@ nav a.l{text-decoration:none;font-weight:500;padding:12px 0;color:var(--soft)}
 nav a.l:hover{color:var(--ink)}
 .tog{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .tog svg{width:20px;height:20px}
+.navb{display:flex;gap:8px}
+.tog.lng{width:auto;padding:0 12px;display:flex;align-items:center;gap:6px;font:700 14px Inter,sans-serif;letter-spacing:.02em}
+.tog.lng svg{width:18px;height:18px}
+.tog:hover{border-color:var(--ink)}
 .tog .sun{display:none}
 :root[data-theme=dark] .tog .sun{display:block}
 :root[data-theme=dark] .tog .moon{display:none}
@@ -212,145 +216,151 @@ html:has(.story[open]){overflow:hidden}
 footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding:28px max(5vw,16px) 36px;max-width:1200px;margin:0 auto}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.ofig{max-width:560px;width:100%;margin:0 auto}.card,.card.w3{grid-column:span 3}.card.big{grid-template-columns:1fr}.about,.cta{grid-template-columns:1fr}}
 @media(max-width:640px){nav .wrap{gap:4px 14px}nav a.l[href="#journey"]{display:none}nav a.l{font-size:15px}.grid{grid-template-columns:1fr}.card,.card.w3,.card.big{grid-column:1}.journey{grid-template-columns:1fr;gap:16px}.journey::before{display:none}.step{align-items:flex-start;text-align:left;padding:22px 20px 20px 86px}.step .n{position:absolute;left:18px;top:22px;margin:0;width:50px;height:50px}.step p{margin-inline:0}.co{align-items:flex-start}.chips{justify-content:flex-start}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:19px}.stat span{font-size:12px}.apps2{grid-template-columns:1fr}.ic{width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:13px}.ic svg{width:22px;height:22px}}
+@media(max-width:640px){html{scroll-padding-top:112px}nav .wrap{gap:0 18px;padding-bottom:4px}.navb{order:1}nav .wrap::after{content:"";order:1;flex-basis:100%}nav a.l{order:2;padding:6px 0 8px}nav a.l[href="#journey"]{display:inline}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to projects</a>
+<a class="skip" href="#work" data-es="Saltar a los proyectos">Skip to projects</a>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i></i>Jose Luis</a>
-  <a class="l" href="#journey">Journey</a><a class="l" href="#work">Work</a><a class="l" href="#about">About</a><a class="l" href="#contact">Contact</a>
-  <button class="tog" id="tog" type="button" aria-label="Switch light or dark mode">
+  <a class="l" href="#journey" data-es="Trayectoria">Journey</a><a class="l" href="#work" data-es="Proyectos">Work</a><a class="l" href="#about" data-es="Sobre mí">About</a><a class="l" href="#contact" data-es="Contacto">Contact</a>
+  <div class="navb">
+  <button class="tog lng" id="lng" type="button" lang="es" aria-label="Ver en español" data-es-aria-label="View in English" data-es-lang="en">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span data-es="EN">ES</span>
+  </button>
+  <button class="tog" id="tog" type="button" aria-label="Switch light or dark mode" data-es-aria-label="Cambiar entre modo claro y oscuro">
     <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
   </button>
+  </div>
 </div></nav>
 
 <header class="band" id="top"><div class="wrap hero">
   <div>
-    <h1><span>Hello World, I'm</span>Jose Luis Hernandez Lopez</h1>
-    <p class="role">Software engineering student · Full&#8209;stack and AI enthusiast</p>
-    <p class="sub">Computer science student at CUNY Lehman College in the Bronx, graduating December 2027. I went from training new hires at Chipotle to training AI models at Handshake, and I ship real apps along the way.</p>
+    <h1><span data-es="Hola mundo, soy">Hello World, I'm</span>Jose Luis Hernandez Lopez</h1>
+    <p class="role" data-es="Estudiante de ingeniería de software · Apasionado del full&amp;#8209;stack y la IA">Software engineering student · Full&#8209;stack and AI enthusiast</p>
+    <p class="sub" data-es="Estudiante de ciencias de la computación en CUNY Lehman College, en el Bronx, y me gradúo en diciembre de 2027. Pasé de capacitar a nuevos empleados en Chipotle a entrenar modelos de IA en Handshake, y en el camino lanzo apps reales.">Computer science student at CUNY Lehman College in the Bronx, graduating December 2027. I went from training new hires at Chipotle to training AI models at Handshake, and I ship real apps along the way.</p>
     <div class="links">
       <a class="btn main" href="https://github.com/JLHL20" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg>GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/joseluis2003/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M0 1.1C0 .5.5 0 1.2 0h13.6c.7 0 1.2.5 1.2 1.1v13.8c0 .6-.5 1.1-1.2 1.1H1.2C.5 16 0 15.5 0 14.9V1.1zm4.9 12.3V6.2H2.5v7.2h2.4zM3.7 5.2c.8 0 1.4-.6 1.4-1.3 0-.8-.5-1.3-1.3-1.3-.8 0-1.4.6-1.4 1.3 0 .7.5 1.3 1.3 1.3zm4.9 8.2v-4c0-.2 0-.4.1-.6.2-.4.6-.9 1.3-.9.9 0 1.2.7 1.2 1.7v3.8h2.4V9.3c0-2.2-1.2-3.2-2.7-3.2-1.3 0-1.8.7-2.2 1.2V6.2H6.2v7.2h2.4z"/></svg>LinkedIn</a>
-      <a class="btn" href="#story-resume" data-story="resume"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8.25l4.75 4.75v12.25c0 .83-.67 1.5-1.5 1.5H6.25c-.83 0-1.5-.67-1.5-1.5V4.25c0-.83.67-1.5 1.5-1.5z"/><path d="M14.5 2.75V6.5c0 .55.45 1 1 1h3.75"/><circle cx="10" cy="8.75" r="1.75"/><path d="M7.25 13.75a2.75 2.75 0 0 1 5.5 0"/><path d="M7.75 16.25h7.5M7.75 18.75h7.5"/></svg>Résumé</a>
-      <a class="btn" href="#work">See my work</a>
+      <a class="btn" href="#story-resume" data-story="resume"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8.25l4.75 4.75v12.25c0 .83-.67 1.5-1.5 1.5H6.25c-.83 0-1.5-.67-1.5-1.5V4.25c0-.83.67-1.5 1.5-1.5z"/><path d="M14.5 2.75V6.5c0 .55.45 1 1 1h3.75"/><circle cx="10" cy="8.75" r="1.75"/><path d="M7.25 13.75a2.75 2.75 0 0 1 5.5 0"/><path d="M7.75 16.25h7.5M7.75 18.75h7.5"/></svg><span data-es="Currículum">Résumé</span></a>
+      <a class="btn" href="#work" data-es="Ver mis proyectos">See my work</a>
     </div>
   </div>
   <figure class="ofig">
-  <div class="orbit" id="orbit" aria-label="My programming languages, AI models and frameworks, circling around my photo">
+  <div class="orbit" id="orbit" aria-label="My programming languages, AI models and frameworks, circling around my photo" data-es-aria-label="Mis lenguajes de programación, modelos de IA y frameworks, girando alrededor de mi foto">
     <div class="ring" id="r1"></div><div class="ring" id="r2"></div>
     <div class="face"><img src="me.jpg" alt="Jose Luis Hernandez Lopez" width="320" height="320"></div>
   </div>
   <div class="tip" id="tip" role="tooltip" aria-live="polite"></div>
-  <figcaption class="hint" id="hint">Languages inside, AI and frameworks outside. Hover one to see what it is.</figcaption>
+  <figcaption class="hint" id="hint" data-es="Lenguajes adentro; IA y frameworks afuera. Pasa el cursor sobre uno para ver qué es.">Languages inside, AI and frameworks outside. Hover one to see what it is.</figcaption>
   </figure>
 </div></header>
 
 <section class="band" id="journey" style="background:var(--bg2)"><div class="wrap">
-  <h2>Where I come from</h2>
-  <p class="sub">My path into tech didn't start in a classroom. It started behind the counter.</p>
+  <h2 data-es="De dónde vengo">Where I come from</h2>
+  <p class="sub" data-es="Mi camino a la tecnología no empezó en un salón de clases. Empezó detrás del mostrador.">My path into tech didn't start in a classroom. It started behind the counter.</p>
   <div class="journey">
     <a class="step" href="#story-chipotle" data-story="chipotle">
       <div class="n">1</div>
-      <div class="when">Oct 2023 – Jan 2026 · Bronx, NY</div>
+      <div class="when" data-es="Oct 2023 – Ene 2026 · Bronx, NY">Oct 2023 – Jan 2026 · Bronx, NY</div>
       <h3 class="co"><img src="chipotle.png" alt="" width="40" height="40">Chipotle</h3>
-      <p><b class="rt">Certified Front-of-House Trainer.</b> I trained new hires and led front-of-house in a high-volume restaurant. I designed AI-generated visual aids for our training materials that cut new-hire onboarding time by 25%.</p>
-      <span class="chips"><span class="tagc">Customer service</span><span class="tagc">Fast-paced environment</span><span class="tagc">Problem solving</span><span class="tagc">Training</span><span class="tagc">Leadership</span><span class="tagc">AI</span></span>
-      <span class="more">Read my story <span aria-hidden="true">→</span></span>
+      <p data-es="&lt;b class=&quot;rt&quot;&gt;Capacitador certificado de Front of House.&lt;/b&gt; Capacité a nuevos empleados y lideré el front of house en un restaurante de alto volumen. Diseñé apoyos visuales generados con IA para nuestros materiales de capacitación que redujeron en un 25% el tiempo de integración de nuevos empleados."><b class="rt">Certified Front-of-House Trainer.</b> I trained new hires and led front-of-house in a high-volume restaurant. I designed AI-generated visual aids for our training materials that cut new-hire onboarding time by 25%.</p>
+      <span class="chips"><span class="tagc" data-es="Servicio al cliente">Customer service</span><span class="tagc" data-es="Ambiente de ritmo rápido">Fast-paced environment</span><span class="tagc" data-es="Resolución de problemas">Problem solving</span><span class="tagc" data-es="Capacitación">Training</span><span class="tagc" data-es="Liderazgo">Leadership</span><span class="tagc" data-es="IA">AI</span></span>
+      <span class="more" data-es="Lee mi historia &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">Read my story <span aria-hidden="true">→</span></span>
     </a>
     <a class="step" href="#story-handshake" data-story="handshake">
       <div class="n">2</div>
-      <div class="when">Dec 2025 – Present · Remote</div>
+      <div class="when" data-es="Dic 2025 – Actualidad · Remoto">Dec 2025 – Present · Remote</div>
       <h3 class="co"><img src="handshake.png" alt="" width="40" height="40" class="sq">Handshake AI</h3>
-      <p><b class="rt">AI Trainer (contract).</b> 1,000+ LLM training tasks and 579 hours across conversation, image analysis and prompt correction. I rank and rewrite model answers using RLHF guidelines and flag hallucinations, bias and factual errors.</p>
+      <p data-es="&lt;b class=&quot;rt&quot;&gt;Entrenador de IA (contrato).&lt;/b&gt; Más de 1,000 tareas de entrenamiento de LLM y 579 horas en conversación, análisis de imágenes y corrección de prompts. Clasifico y reescribo respuestas de modelos siguiendo las pautas de RLHF y señalo alucinaciones, sesgos y errores factuales."><b class="rt">AI Trainer (contract).</b> 1,000+ LLM training tasks and 579 hours across conversation, image analysis and prompt correction. I rank and rewrite model answers using RLHF guidelines and flag hallucinations, bias and factual errors.</p>
       <span class="tagc">Model Validation Expert 2</span>
-      <span class="more">Read my story <span aria-hidden="true">→</span></span>
+      <span class="more" data-es="Lee mi historia &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">Read my story <span aria-hidden="true">→</span></span>
     </a>
     <a class="step cur" href="#story-apps" data-story="apps">
-      <div class="n">Now</div>
-      <div class="when">Mar 2026 – Present</div>
-      <h3 class="co"><span class="apps"><img src="nutly-icon.png" alt="Nutly app icon" width="40" height="40" class="sq"><img src="slo-icon.png" alt="Slo app icon" width="40" height="40" class="sq"></span>Building my own apps</h3>
-      <p>Since March 2026 I've been building my own apps alongside work and school: <b class="rt">Nutly</b>, a finance app I built end to end in React Native and submitted to the App Store, and <b class="rt">Slo</b>, a self-care app with a calm sloth companion for anxiety and sleep.</p>
+      <div class="n" data-es="Ahora">Now</div>
+      <div class="when" data-es="Mar 2026 – Actualidad">Mar 2026 – Present</div>
+      <h3 class="co"><span class="apps"><img src="nutly-icon.png" alt="Nutly app icon" data-es-alt="Ícono de la app Nutly" width="40" height="40" class="sq"><img src="slo-icon.png" alt="Slo app icon" data-es-alt="Ícono de la app Slo" width="40" height="40" class="sq"></span><span data-es="Creando mis propias apps">Building my own apps</span></h3>
+      <p data-es="Desde marzo de 2026 creo mis propias apps junto con el trabajo y la escuela: &lt;b class=&quot;rt&quot;&gt;Nutly&lt;/b&gt;, una app de finanzas que construí de principio a fin en React Native y envié a la App Store, y &lt;b class=&quot;rt&quot;&gt;Slo&lt;/b&gt;, una app de autocuidado con un perezoso tranquilo como compañero para la ansiedad y el sueño.">Since March 2026 I've been building my own apps alongside work and school: <b class="rt">Nutly</b>, a finance app I built end to end in React Native and submitted to the App Store, and <b class="rt">Slo</b>, a self-care app with a calm sloth companion for anxiety and sleep.</p>
       <span class="chips"><span class="tagc">React Native</span><span class="tagc">Swift</span><span class="tagc">Full-stack</span></span>
-      <span class="more">Read my story <span aria-hidden="true">→</span></span>
+      <span class="more" data-es="Lee mi historia &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">Read my story <span aria-hidden="true">→</span></span>
     </a>
   </div>
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
-  <h2>Things I've built</h2>
-  <p class="sub">From a full finance app to a game you can play right here.</p>
+  <h2 data-es="Lo que he construido">Things I've built</h2>
+  <p class="sub" data-es="Desde una app completa de finanzas hasta un juego que puedes jugar aquí mismo.">From a full finance app to a game you can play right here.</p>
   <div class="grid">
     <article class="card big">
       <div>
-        <div class="kind">Featured · React Native app for iOS · Mar 2026 – Present</div>
-        <h3 style="font-size:clamp(26px,3vw,34px);margin:8px 0 12px">Nutly, personal finance</h3>
-        <p>A personal finance app that links your bank accounts and turns them into one clear picture of your money. I designed and built all of it myself and submitted it to the App Store.</p>
+        <div class="kind" data-es="Destacado · App de React Native para iOS · Mar 2026 – Actualidad">Featured · React Native app for iOS · Mar 2026 – Present</div>
+        <h3 style="font-size:clamp(26px,3vw,34px);margin:8px 0 12px" data-es="Nutly, finanzas personales">Nutly, personal finance</h3>
+        <p data-es="Una app de finanzas personales que conecta tus cuentas bancarias y las convierte en una imagen clara de tu dinero. La diseñé y construí por completo yo mismo y la envié a la App Store.">A personal finance app that links your bank accounts and turns them into one clear picture of your money. I designed and built all of it myself and submitted it to the App Store.</p>
         <ul>
-          <li>Plaid bank linking, auto-categorized spending, recurring-bill detection, savings goals and RevenueCat subscriptions</li>
-          <li>Serverless backend of 15+ Firebase Cloud Functions in TypeScript, secured by per-user Firestore rules</li>
-          <li>Two-tier cache with a cross-tab sync bus that cuts repeat backend calls across 7 dashboard tabs</li>
-          <li>Apple, Google and email sign-in, Face ID lock, and bill reminders by push notification</li>
+          <li data-es="Conexión bancaria con Plaid, gastos categorizados automáticamente, detección de pagos recurrentes, metas de ahorro y suscripciones con RevenueCat">Plaid bank linking, auto-categorized spending, recurring-bill detection, savings goals and RevenueCat subscriptions</li>
+          <li data-es="Backend serverless con más de 15 Cloud Functions de Firebase en TypeScript, protegido con reglas de Firestore por usuario">Serverless backend of 15+ Firebase Cloud Functions in TypeScript, secured by per-user Firestore rules</li>
+          <li data-es="Caché de dos niveles con un bus de sincronización entre pestañas que reduce las llamadas repetidas al backend en 7 pestañas del panel">Two-tier cache with a cross-tab sync bus that cuts repeat backend calls across 7 dashboard tabs</li>
+          <li data-es="Inicio de sesión con Apple, Google y correo, bloqueo con Face ID y recordatorios de pagos por notificación push">Apple, Google and email sign-in, Face ID lock, and bill reminders by push notification</li>
         </ul>
         <div class="tags"><span class="tag">React Native</span><span class="tag">TypeScript</span><span class="tag">Firebase</span><span class="tag">Node.js</span><span class="tag">Plaid</span><span class="tag">RevenueCat</span></div>
-        <p style="margin-top:16px"><a class="more" href="https://nutly.app" target="_blank" rel="noopener">Visit nutly.app →</a></p>
+        <p style="margin-top:16px"><a class="more" href="https://nutly.app" target="_blank" rel="noopener" data-es="Visitar nutly.app →">Visit nutly.app →</a></p>
       </div>
-      <div class="phone"><img src="nutly-screen.jpg" alt="Nutly dashboard: Getting Started checklist, Safe to spend and Weekly review" width="640" height="1328" loading="lazy"></div>
+      <div class="phone"><img src="nutly-screen.jpg" alt="Nutly dashboard: Getting Started checklist, Safe to spend and Weekly review" data-es-alt="Panel de Nutly: lista de primeros pasos, disponible para gastar y resumen semanal" width="640" height="1328" loading="lazy"></div>
     </article>
 
     <article class="card w3">
-      <img class="shot" src="dolcesunstays.jpg" alt="DolceSunStays home page: the title and tagline A Place to Arrive over a photo of a rental's open kitchen" width="1312" height="672" loading="lazy">
-      <div class="kind">Web platform · Jan – Feb 2026</div>
+      <img class="shot" src="dolcesunstays.jpg" alt="DolceSunStays home page: the title and tagline A Place to Arrive over a photo of a rental's open kitchen" data-es-alt="Página de inicio de DolceSunStays: el título y el lema A Place to Arrive sobre la foto de la cocina abierta de una propiedad" width="1312" height="672" loading="lazy">
+      <div class="kind" data-es="Plataforma web · Ene – Feb 2026">Web platform · Jan – Feb 2026</div>
       <h3>DolceSunStays</h3>
-      <p>A direct-booking site for vacation rentals, built and deployed to production so guests can reserve without going through the big platforms.</p>
+      <p data-es="Un sitio de reservas directas para rentas vacacionales, construido y desplegado en producción para que los huéspedes puedan reservar sin pasar por las grandes plataformas.">A direct-booking site for vacation rentals, built and deployed to production so guests can reserve without going through the big platforms.</p>
       <ul>
-        <li>Stripe Checkout and webhooks automate payments, security deposits and confirmations</li>
-        <li>Two-way iCal sync pulls live availability from Airbnb and Booking.com to prevent double bookings</li>
+        <li data-es="Stripe Checkout y webhooks automatizan los pagos, los depósitos de seguridad y las confirmaciones">Stripe Checkout and webhooks automate payments, security deposits and confirmations</li>
+        <li data-es="La sincronización bidireccional con iCal trae la disponibilidad en vivo de Airbnb y Booking.com para evitar reservas dobles">Two-way iCal sync pulls live availability from Airbnb and Booking.com to prevent double bookings</li>
       </ul>
       <div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Stripe</span><span class="tag">iCal</span></div>
-      <a class="more" href="https://dolcesunstays.com" target="_blank" rel="noopener">Visit dolcesunstays.com →</a>
+      <a class="more" href="https://dolcesunstays.com" target="_blank" rel="noopener" data-es="Visitar dolcesunstays.com →">Visit dolcesunstays.com →</a>
     </article>
 
     <article class="card w3">
-      <img class="shot" src="budgetfixer.jpg" alt="BudgetFixer start screen: Ready to Save Money? with store logos and a Let's Go button" width="1312" height="672" loading="lazy">
-      <div class="kind">Microservices · Dec 2025 – Jan 2026</div>
+      <img class="shot" src="budgetfixer.jpg" alt="BudgetFixer start screen: Ready to Save Money? with store logos and a Let's Go button" data-es-alt="Pantalla de inicio de BudgetFixer: Ready to Save Money? con logos de tiendas y un botón Let&#x27;s Go" width="1312" height="672" loading="lazy">
+      <div class="kind" data-es="Microservicios · Dic 2025 – Ene 2026">Microservices · Dec 2025 – Jan 2026</div>
       <h3>BudgetFixer</h3>
-      <p>Snap a receipt and your expenses sort themselves. Image processing and business logic live in separate services.</p>
+      <p data-es="Toma una foto de un recibo y tus gastos se organizan solos. El procesamiento de imágenes y la lógica de negocio viven en servicios separados.">Snap a receipt and your expenses sort themselves. Image processing and business logic live in separate services.</p>
       <ul>
-        <li>Python and Tesseract read the receipt; a strictly typed Go engine handles money and categories with no floating-point errors</li>
-        <li>Services talk over gRPC with Protocol Buffers instead of REST for smaller, faster messages</li>
-        <li>The whole stack runs with one Docker Compose command</li>
+        <li data-es="Python y Tesseract leen el recibo; un motor en Go con tipado estricto maneja el dinero y las categorías sin errores de punto flotante">Python and Tesseract read the receipt; a strictly typed Go engine handles money and categories with no floating-point errors</li>
+        <li data-es="Los servicios se comunican por gRPC con Protocol Buffers en lugar de REST, con mensajes más pequeños y rápidos">Services talk over gRPC with Protocol Buffers instead of REST for smaller, faster messages</li>
+        <li data-es="Todo el sistema se levanta con un solo comando de Docker Compose">The whole stack runs with one Docker Compose command</li>
       </ul>
       <div class="tags"><span class="tag">Go</span><span class="tag">Python</span><span class="tag">React</span><span class="tag">gRPC</span><span class="tag">Docker</span></div>
-      <a class="more" href="https://github.com/JLHL20/BudgetFixer" target="_blank" rel="noopener">View on GitHub →</a>
+      <a class="more" href="https://github.com/JLHL20/BudgetFixer" target="_blank" rel="noopener" data-es="Ver en GitHub →">View on GitHub →</a>
     </article>
 
     <article class="card">
-      <div class="kind">iOS app · Swift, SwiftUI</div>
+      <div class="kind" data-es="App de iOS · Swift, SwiftUI">iOS app · Swift, SwiftUI</div>
       <h3>Tap2Work</h3>
-      <p>Born from my time at Chipotle: an app that connects restaurant crews with open shifts. Crew members claim shifts, clock in with GPS checks and message managers, while managers post shifts and track labor.</p>
-      <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Firebase</span><span class="tag">Real-time sync</span></div>
-      <a class="more" href="https://github.com/JLHL20/Tap2Work" target="_blank" rel="noopener">View on GitHub →</a>
+      <p data-es="Nació de mi tiempo en Chipotle: una app que conecta a los equipos de restaurantes con turnos disponibles. Los empleados toman turnos, registran su entrada con verificación por GPS y les escriben a los gerentes, mientras los gerentes publican turnos y controlan las horas de trabajo.">Born from my time at Chipotle: an app that connects restaurant crews with open shifts. Crew members claim shifts, clock in with GPS checks and message managers, while managers post shifts and track labor.</p>
+      <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Firebase</span><span class="tag" data-es="Sincronización en tiempo real">Real-time sync</span></div>
+      <a class="more" href="https://github.com/JLHL20/Tap2Work" target="_blank" rel="noopener" data-es="Ver en GitHub →">View on GitHub →</a>
     </article>
 
     <article class="card">
-      <div class="kind">Desktop game · Java, Swing</div>
-      <h3>Java Minesweeper</h3>
-      <p>Minesweeper with a Swing GUI, three difficulties plus harder hidden modes, and right-click flags. Play a mini version:</p>
-      <div class="mine" id="mine" aria-label="Mini minesweeper board"></div>
-      <div class="mstat"><span id="mmsg" aria-live="polite">8×8, 10 mines. Right-click or long-press to flag.</span><button id="mreset" type="button">New game</button></div>
-      <a class="more" href="https://github.com/JLHL20/Java-MineSweeper" target="_blank" rel="noopener">View on GitHub →</a>
+      <div class="kind" data-es="Juego de escritorio · Java, Swing">Desktop game · Java, Swing</div>
+      <h3 data-es="Buscaminas en Java">Java Minesweeper</h3>
+      <p data-es="Buscaminas con interfaz gráfica en Swing, tres niveles de dificultad más modos ocultos aún más difíciles, y banderas con clic derecho. Juega una versión mini:">Minesweeper with a Swing GUI, three difficulties plus harder hidden modes, and right-click flags. Play a mini version:</p>
+      <div class="mine" id="mine" aria-label="Mini minesweeper board" data-es-aria-label="Tablero de buscaminas mini"></div>
+      <div class="mstat"><span id="mmsg" aria-live="polite">8×8, 10 mines. Right-click or long-press to flag.</span><button id="mreset" type="button" data-es="Nuevo juego">New game</button></div>
+      <a class="more" href="https://github.com/JLHL20/Java-MineSweeper" target="_blank" rel="noopener" data-es="Ver en GitHub →">View on GitHub →</a>
     </article>
 
     <article class="card">
-      <div class="kind">Practice · Java, Python</div>
-      <h3>Algorithms in the open</h3>
-      <p>I practice problem-solving every week and keep it public: my NeetCode solutions, plus a repo that syncs my accepted answers automatically.</p>
-      <div class="algo"><a href="https://github.com/JLHL20/neetcode-submissions" target="_blank" rel="noopener" title="My NeetCode solutions"><img src="neetcode.png" alt="NeetCode" width="200" height="200" loading="lazy"></a><a href="https://leetcode.com/jlhl20" target="_blank" rel="noopener" title="My LeetCode profile"><img src="leetcode.png" alt="LeetCode" width="256" height="256" loading="lazy"></a></div>
-      <div class="tags"><span class="tag">Data structures</span><span class="tag">Algorithms</span><span class="tag">LeetCode</span><span class="tag">HackerRank</span></div>
-      <a class="more" href="https://github.com/JLHL20/neetcode-submissions" target="_blank" rel="noopener">NeetCode submissions →</a>
+      <div class="kind" data-es="Práctica · Java, Python">Practice · Java, Python</div>
+      <h3 data-es="Algoritmos a la vista">Algorithms in the open</h3>
+      <p data-es="Practico la resolución de problemas cada semana y lo mantengo público: mis soluciones de NeetCode y un repositorio que sincroniza automáticamente mis respuestas aceptadas.">I practice problem-solving every week and keep it public: my NeetCode solutions, plus a repo that syncs my accepted answers automatically.</p>
+      <div class="algo"><a href="https://github.com/JLHL20/neetcode-submissions" target="_blank" rel="noopener" title="My NeetCode solutions" data-es-title="Mis soluciones de NeetCode"><img src="neetcode.png" alt="NeetCode" width="200" height="200" loading="lazy"></a><a href="https://leetcode.com/jlhl20" target="_blank" rel="noopener" title="My LeetCode profile" data-es-title="Mi perfil de LeetCode"><img src="leetcode.png" alt="LeetCode" width="256" height="256" loading="lazy"></a></div>
+      <div class="tags"><span class="tag" data-es="Estructuras de datos">Data structures</span><span class="tag" data-es="Algoritmos">Algorithms</span><span class="tag">LeetCode</span><span class="tag">HackerRank</span></div>
+      <a class="more" href="https://github.com/JLHL20/neetcode-submissions" target="_blank" rel="noopener" data-es="Soluciones de NeetCode →">NeetCode submissions →</a>
       <a class="more" href="https://github.com/JLHL20/code-sync" target="_blank" rel="noopener">code-sync →</a>
     </article>
   </div>
@@ -358,114 +368,147 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
 
 <section class="band" id="about" style="background:var(--bg2)"><div class="wrap about">
   <div>
-    <h2>About me</h2>
-    <p class="sub">I'm curious, I like where creativity meets logic, and I learn fastest by building real things.</p>
-    <p style="color:var(--soft)">I study computer science with a concentration in software engineering. My work at Handshake gives me an inside look at how large language models are trained and evaluated, and I bring that into the apps I build.</p>
+    <h2 data-es="Sobre mí">About me</h2>
+    <p class="sub" data-es="Soy curioso, me gusta el punto donde la creatividad se encuentra con la lógica y aprendo más rápido construyendo cosas reales.">I'm curious, I like where creativity meets logic, and I learn fastest by building real things.</p>
+    <p style="color:var(--soft)" data-es="Estudio ciencias de la computación con concentración en ingeniería de software. Mi trabajo en Handshake me da una mirada desde adentro a cómo se entrenan y evalúan los grandes modelos de lenguaje, y llevo eso a las apps que construyo.">I study computer science with a concentration in software engineering. My work at Handshake gives me an inside look at how large language models are trained and evaluated, and I bring that into the apps I build.</p>
     <div class="facts" style="margin-top:20px">
-      <div class="fact edu"><img src="lehman.png" alt="Lehman College" width="128" height="128" loading="lazy"><div><b>Education</b><span>CUNY Lehman College, Bronx, NY. B.S. in Computer Science, Software Engineering concentration. Expected December 2027.</span></div></div>
-      <div class="fact"><b>Certifications</b><span>Machine Learning (AWS) · Model Validation Expert 2 (Handshake)</span></div>
+      <div class="fact edu"><img src="lehman.png" alt="Lehman College" width="128" height="128" loading="lazy"><div><b data-es="Educación">Education</b><span data-es="CUNY Lehman College, Bronx, NY. Licenciatura (B.S.) en Ciencias de la Computación, concentración en Ingeniería de Software. Graduación prevista: diciembre de 2027.">CUNY Lehman College, Bronx, NY. B.S. in Computer Science, Software Engineering concentration. Expected December 2027.</span></div></div>
+      <div class="fact"><b data-es="Certificaciones">Certifications</b><span>Machine Learning (AWS) · Model Validation Expert 2 (Handshake)</span></div>
     </div>
   </div>
   <div class="facts">
-    <div class="fact"><b>Languages</b><span>TypeScript, JavaScript, Go, Python, Java, C++, Swift, SQL, HTML/CSS</span></div>
+    <div class="fact"><b data-es="Lenguajes">Languages</b><span>TypeScript, JavaScript, Go, Python, Java, C++, Swift, SQL, HTML/CSS</span></div>
     <div class="fact"><b>Frameworks</b><span>React Native (Expo), React, Next.js, Node.js, SwiftUI, Flask, gRPC, Protocol Buffers</span></div>
-    <div class="fact"><b>Tools and platforms</b><span>Firebase (Firestore, Cloud Functions), Plaid, RevenueCat, Stripe, Docker, Git, Xcode</span></div>
-    <div class="fact"><b>AI and LLMs</b><span>OpenAI API, Gemini, Claude, RLHF, prompt engineering, LLM evaluation</span></div>
+    <div class="fact"><b data-es="Herramientas y plataformas">Tools and platforms</b><span>Firebase (Firestore, Cloud Functions), Plaid, RevenueCat, Stripe, Docker, Git, Xcode</span></div>
+    <div class="fact"><b data-es="IA y LLMs">AI and LLMs</b><span data-es="OpenAI API, Gemini, Claude, RLHF, ingeniería de prompts, evaluación de LLMs">OpenAI API, Gemini, Claude, RLHF, prompt engineering, LLM evaluation</span></div>
   </div>
 </div></section>
 
 <section class="band" id="contact"><div class="wrap cta">
   <div>
-    <h2>Let's build something together</h2>
-    <p>I'm open to software engineering internships and collaborations. Message me on LinkedIn or send me an email right from here.</p>
+    <h2 data-es="Construyamos algo juntos">Let's build something together</h2>
+    <p data-es="Estoy abierto a prácticas profesionales en ingeniería de software y a colaboraciones. Escríbeme por LinkedIn o envíame un correo desde aquí mismo.">I'm open to software engineering internships and collaborations. Message me on LinkedIn or send me an email right from here.</p>
   </div>
   <div class="links">
-    <a class="btn main" href="https://www.linkedin.com/in/joseluis2003/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-    <a class="btn" href="#story-email" data-story="email">Email me</a>
-    <a class="btn" href="#story-resume" data-story="resume">My résumé (PDF)</a>
+    <a class="btn main" href="https://www.linkedin.com/in/joseluis2003/" target="_blank" rel="noopener" data-es="Escríbeme por LinkedIn">Message me on LinkedIn</a>
+    <a class="btn" href="#story-email" data-story="email" data-es="Envíame un correo">Email me</a>
+    <a class="btn" href="#story-resume" data-story="resume" data-es="Mi currículum (PDF)">My résumé (PDF)</a>
     <a class="btn" href="https://github.com/JLHL20" target="_blank" rel="noopener">GitHub</a>
     <a class="btn" href="https://leetcode.com/jlhl20" target="_blank" rel="noopener">LeetCode</a>
     <a class="btn" href="https://www.hackerrank.com/waalj34" target="_blank" rel="noopener">HackerRank</a>
   </div>
 </div></section>
-<footer><span>© <span id="yr">2026</span> Jose Luis Hernandez Lopez</span><span>Made in New York City</span></footer>
+<footer><span>© <span id="yr">2026</span> Jose Luis Hernandez Lopez</span><span data-es="Hecho en la ciudad de Nueva York">Made in New York City</span></footer>
 
 
 <dialog class="story" id="story" aria-labelledby="storyT">
-  <button class="x" type="button" aria-label="Close story">×</button>
+  <button class="x" type="button" aria-label="Close story" data-es-aria-label="Cerrar">×</button>
   <div class="sbody" id="storyBody"></div>
 </dialog>
 
 <!-- STORIES: edit these to tell your own story. Photos: add <img src="..."> tags inside a <div class="gallery"></div>. -->
 <template id="t-resume">
-  <div class="rhead"><div><div class="k">Résumé</div><h3 id="storyT">Jose Luis Hernandez Lopez</h3></div><a class="btn main" href="Jose_Luis_Hernandez_Lopez_Resume.pdf" download><svg viewBox="0 0 16 16"><path d="M7.25 1h1.5v7.4l2.7-2.7 1.06 1.06L8 11.27 3.49 6.76l1.06-1.06 2.7 2.7V1zM2 13.5h12V15H2v-1.5z"/></svg>Download PDF</a></div>
-  <img class="rimg" src="resume-preview.png" alt="My résumé: education at CUNY Lehman College, projects Nutly, DolceSunStays and BudgetFixer, technical skills, and experience at Handshake and Chipotle" width="1545" height="2000">
+  <div class="rhead"><div><div class="k" data-es="Currículum · en inglés">Résumé</div><h3 id="storyT">Jose Luis Hernandez Lopez</h3></div><a class="btn main" href="Jose_Luis_Hernandez_Lopez_Resume.pdf" download><svg viewBox="0 0 16 16"><path d="M7.25 1h1.5v7.4l2.7-2.7 1.06 1.06L8 11.27 3.49 6.76l1.06-1.06 2.7 2.7V1zM2 13.5h12V15H2v-1.5z"/></svg><span data-es="Descargar PDF">Download PDF</span></a></div>
+  <img class="rimg" src="resume-preview.png" alt="My résumé: education at CUNY Lehman College, projects Nutly, DolceSunStays and BudgetFixer, technical skills, and experience at Handshake and Chipotle" data-es-alt="Mi currículum: educación en CUNY Lehman College, proyectos Nutly, DolceSunStays y BudgetFixer, habilidades técnicas y experiencia en Handshake y Chipotle" width="1545" height="2000">
 </template>
 
 <template id="t-chipotle">
-  <div class="shead"><img src="chipotle.png" alt=""><div><div class="k">Chapter 1 · Oct 2023 – Jan 2026 · Bronx, NY</div><h3 id="storyT">Chipotle</h3></div></div>
-  <p class="srole">Certified Front-of-House Trainer</p>
-  <div class="stats"><div class="stat"><b>2+ yrs</b><span>front-of-house</span></div><div class="stat"><b>25%</b><span>faster onboarding</span></div><div class="stat"><b>Certified</b><span>trainer</span></div></div>
-  <h4>The story</h4>
-  <p>I moved to the US on August 10, 2023. Around October, after applying to jobs, I got an interview at a Chipotle near my house in the Bronx.</p>
-  <p>I started as a cashier. The first thing I had to learn was Chipotle's Food Safety Seven, and besides the register I kept the dining room clean. Over time I became a Certified Front-of-House Trainer, teaching new hires the standards and the pace of a high-volume restaurant.</p>
-  <h4>What I'm proudest of</h4>
-  <figure class="feat"><img src="chipotle-wall.jpg" alt="Six framed role cards on the restaurant wall, each with AI-generated illustrations: Service Leader, General Manager, Certified Trainer Manager, Kitchen Leader, Certified Trainer and Crew" loading="lazy"><figcaption>The role cards I made, on the wall for the whole team. They're still there.</figcaption></figure>
-  <p>I designed AI-generated visual aids for our training materials: one card for every role, from Crew up to General Manager, each with its responsibilities. They were put up on the wall for everyone to see, they cut new-hire onboarding time by 25%, and I'm still proud to say they're still there.</p>
+  <div class="shead"><img src="chipotle.png" alt=""><div><div class="k" data-es="Capítulo 1 · Oct 2023 – Ene 2026 · Bronx, NY">Chapter 1 · Oct 2023 – Jan 2026 · Bronx, NY</div><h3 id="storyT">Chipotle</h3></div></div>
+  <p class="srole" data-es="Capacitador certificado de Front of House">Certified Front-of-House Trainer</p>
+  <div class="stats"><div class="stat"><b data-es="2+ años">2+ yrs</b><span data-es="en front of house">front-of-house</span></div><div class="stat"><b>25%</b><span data-es="integración más rápida">faster onboarding</span></div><div class="stat"><b data-es="Certificado">Certified</b><span data-es="capacitador">trainer</span></div></div>
+  <h4 data-es="La historia">The story</h4>
+  <p data-es="Me mudé a Estados Unidos el 10 de agosto de 2023. Alrededor de octubre, después de aplicar a varios trabajos, conseguí una entrevista en un Chipotle cerca de mi casa en el Bronx.">I moved to the US on August 10, 2023. Around October, after applying to jobs, I got an interview at a Chipotle near my house in the Bronx.</p>
+  <p data-es="Empecé como cajero. Lo primero que tuve que aprender fue el Food Safety Seven de Chipotle y, además de la caja, mantenía limpio el comedor. Con el tiempo me convertí en capacitador certificado de Front of House y les enseñaba a los nuevos empleados los estándares y el ritmo de un restaurante de alto volumen.">I started as a cashier. The first thing I had to learn was Chipotle's Food Safety Seven, and besides the register I kept the dining room clean. Over time I became a Certified Front-of-House Trainer, teaching new hires the standards and the pace of a high-volume restaurant.</p>
+  <h4 data-es="De lo que estoy más orgulloso">What I'm proudest of</h4>
+  <figure class="feat"><img src="chipotle-wall.jpg" alt="Six framed role cards on the restaurant wall, each with AI-generated illustrations: Service Leader, General Manager, Certified Trainer Manager, Kitchen Leader, Certified Trainer and Crew" data-es-alt="Seis tarjetas de roles enmarcadas en la pared del restaurante, cada una con ilustraciones generadas con IA: Service Leader, General Manager, Certified Trainer Manager, Kitchen Leader, Certified Trainer y Crew" loading="lazy"><figcaption data-es="Las tarjetas de roles que hice, en la pared para todo el equipo. Todavía siguen ahí.">The role cards I made, on the wall for the whole team. They're still there.</figcaption></figure>
+  <p data-es="Diseñé apoyos visuales generados con IA para nuestros materiales de capacitación: una tarjeta para cada rol, desde Crew hasta General Manager, cada una con sus responsabilidades. Las pusieron en la pared para que todos las vieran, redujeron en un 25% el tiempo de integración de nuevos empleados y todavía me enorgullece decir que siguen ahí.">I designed AI-generated visual aids for our training materials: one card for every role, from Crew up to General Manager, each with its responsibilities. They were put up on the wall for everyone to see, they cut new-hire onboarding time by 25%, and I'm still proud to say they're still there.</p>
   <div class="gallery">
-    <figure><img src="chipotle-counter.jpg" alt="The Chipotle front counter with the register" loading="lazy" style="object-position:50% 72%"><figcaption>The register, where I started</figcaption></figure>
-    <figure><img src="chipotle-dining.jpg" alt="The dining room station with napkins, sauces and utensils" loading="lazy"><figcaption>The dining room station I kept clean</figcaption></figure>
+    <figure><img src="chipotle-counter.jpg" alt="The Chipotle front counter with the register" data-es-alt="El mostrador de Chipotle con la caja registradora" loading="lazy" style="object-position:50% 72%"><figcaption data-es="La caja registradora, donde empecé">The register, where I started</figcaption></figure>
+    <figure><img src="chipotle-dining.jpg" alt="The dining room station with napkins, sauces and utensils" data-es-alt="La estación del comedor con servilletas, salsas y cubiertos" loading="lazy"><figcaption data-es="La estación del comedor que mantenía limpia">The dining room station I kept clean</figcaption></figure>
   </div>
-  <h4>What I took from it</h4>
-  <ul><li>How to explain something clearly to someone on their first day</li><li>How to lead a team through a rush</li><li>That the right tools, AI included, make training faster</li></ul>
+  <h4 data-es="Lo que me llevé">What I took from it</h4>
+  <ul><li data-es="Cómo explicar algo con claridad a alguien en su primer día">How to explain something clearly to someone on their first day</li><li data-es="Cómo guiar a un equipo en la hora pico">How to lead a team through a rush</li><li data-es="Que las herramientas correctas, incluida la IA, hacen la capacitación más rápida">That the right tools, AI included, make training faster</li></ul>
 </template>
 
 <template id="t-handshake">
-  <div class="shead"><img src="handshake.png" alt="" class="sq"><div><div class="k">Chapter 2 · Dec 2025 – Present · Remote</div><h3 id="storyT">Handshake AI</h3></div></div>
-  <p class="srole">AI Trainer (contract) · Model Validation Expert 2</p>
-  <div class="stats"><div class="stat"><b>1,017</b><span>tasks submitted</span></div><div class="stat"><b>579</b><span>hours of work</span></div><div class="stat"><b>Expert 2</b><span>model validation</span></div></div>
-  <h4>The story</h4>
-  <p>At Handshake AI I help train large language models. So far I've submitted 1,017 training tasks and put in 579 hours of work across conversation, image analysis and prompt correction.</p>
-  <p>It gives me an inside look at how models are trained and evaluated, and I bring that into the apps I build.</p>
-  <h4>My year in numbers</h4>
+  <div class="shead"><img src="handshake.png" alt="" class="sq"><div><div class="k" data-es="Capítulo 2 · Dic 2025 – Actualidad · Remoto">Chapter 2 · Dec 2025 – Present · Remote</div><h3 id="storyT">Handshake AI</h3></div></div>
+  <p class="srole" data-es="Entrenador de IA (contrato) · Model Validation Expert 2">AI Trainer (contract) · Model Validation Expert 2</p>
+  <div class="stats"><div class="stat"><b>1,017</b><span data-es="tareas enviadas">tasks submitted</span></div><div class="stat"><b>579</b><span data-es="horas de trabajo">hours of work</span></div><div class="stat"><b>Expert 2</b><span data-es="validación de modelos">model validation</span></div></div>
+  <h4 data-es="La historia">The story</h4>
+  <p data-es="En Handshake AI ayudo a entrenar grandes modelos de lenguaje. Hasta ahora he enviado 1,017 tareas de entrenamiento y he dedicado 579 horas de trabajo a conversación, análisis de imágenes y corrección de prompts.">At Handshake AI I help train large language models. So far I've submitted 1,017 training tasks and put in 579 hours of work across conversation, image analysis and prompt correction.</p>
+  <p data-es="Me da una mirada desde adentro a cómo se entrenan y evalúan los modelos, y llevo eso a las apps que construyo.">It gives me an inside look at how models are trained and evaluated, and I bring that into the apps I build.</p>
+  <h4 data-es="Mi año en números">My year in numbers</h4>
   <div class="gallery tall">
-    <figure><img src="handshake-hours.webp?v=2" alt="Handshake year-in-review card: You put in 579 hours of work, about 13 round-the-world flights. You're part of 3,277 Fellows who made it this far." loading="lazy" width="826" height="1482"><figcaption>579 hours, one of 3,277 Fellows to get this far</figcaption></figure>
-    <figure><img src="handshake-tasks.webp?v=2" alt="Handshake year-in-review card: You submitted 1,017 tasks, like climbing 56 floors of the Empire State Building. You're part of 6,873 Fellows who made it this far up." loading="lazy" width="857" height="1538"><figcaption>1,017 tasks, one of 6,873 Fellows to get this far</figcaption></figure>
+    <figure><img src="handshake-hours.webp?v=2" alt="Handshake year-in-review card: You put in 579 hours of work, about 13 round-the-world flights. You're part of 3,277 Fellows who made it this far." data-es-alt="Tarjeta del resumen anual de Handshake: 579 horas de trabajo, unas 13 vueltas al mundo en avión. Parte de los 3,277 Fellows que llegaron hasta aquí." loading="lazy" width="826" height="1482"><figcaption data-es="579 horas, uno de los 3,277 Fellows que llegaron hasta aquí">579 hours, one of 3,277 Fellows to get this far</figcaption></figure>
+    <figure><img src="handshake-tasks.webp?v=2" alt="Handshake year-in-review card: You submitted 1,017 tasks, like climbing 56 floors of the Empire State Building. You're part of 6,873 Fellows who made it this far up." data-es-alt="Tarjeta del resumen anual de Handshake: 1,017 tareas enviadas, como subir 56 pisos del Empire State Building. Parte de los 6,873 Fellows que llegaron hasta aquí." loading="lazy" width="857" height="1538"><figcaption data-es="1,017 tareas, uno de los 6,873 Fellows que llegaron hasta aquí">1,017 tasks, one of 6,873 Fellows to get this far</figcaption></figure>
   </div>
-  <h4>What I do</h4>
-  <ul><li>Rank and rewrite model answers using RLHF guidelines</li><li>Flag hallucinations, bias and factual errors</li><li>Earned the Model Validation Expert 2 certification</li></ul>
+  <h4 data-es="Lo que hago">What I do</h4>
+  <ul><li data-es="Clasifico y reescribo respuestas de modelos siguiendo las pautas de RLHF">Rank and rewrite model answers using RLHF guidelines</li><li data-es="Señalo alucinaciones, sesgos y errores factuales">Flag hallucinations, bias and factual errors</li><li data-es="Obtuve la certificación Model Validation Expert 2">Earned the Model Validation Expert 2 certification</li></ul>
 </template>
 
 <template id="t-email">
-  <div class="rhead"><div><div class="k">Contact</div><h3 id="storyT">Send me an email</h3></div></div>
-  <p>Your message goes straight to my inbox, and I'll reply to the email you enter below.</p>
+  <div class="rhead"><div><div class="k" data-es="Contacto">Contact</div><h3 id="storyT" data-es="Envíame un correo">Send me an email</h3></div></div>
+  <p data-es="Tu mensaje llega directo a mi bandeja de entrada y te responderé al correo que escribas abajo.">Your message goes straight to my inbox, and I'll reply to the email you enter below.</p>
   <form class="cform" id="cform">
-    <label>Your name<input name="name" required autocomplete="name" maxlength="100"></label>
-    <label>Your email<input name="email" type="email" required autocomplete="email" maxlength="150"></label>
-    <label>Message<textarea name="message" required maxlength="5000"></textarea></label>
+    <label><span data-es="Tu nombre">Your name</span><input name="name" required autocomplete="name" maxlength="100"></label>
+    <label><span data-es="Tu correo">Your email</span><input name="email" type="email" required autocomplete="email" maxlength="150"></label>
+    <label><span data-es="Mensaje">Message</span><textarea name="message" required maxlength="5000"></textarea></label>
     <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn main" type="submit">Send message</button>
+    <button class="btn main" type="submit" data-es="Enviar mensaje">Send message</button>
     <p class="fstat" role="status" aria-live="polite"></p>
   </form>
 </template>
 
 <template id="t-apps">
-  <div class="shead"><span class="apps"><img src="nutly-icon.png" alt="" class="sq"><img src="slo-icon.png" alt="" class="sq"></span><div><div class="k">Chapter 3 · Mar 2026 – Present</div><h3 id="storyT">Building my own apps</h3></div></div>
-  <p class="srole">Nutly and Slo</p>
-  <h4>The story</h4>
-  <p>In March 2026 I started building my own apps alongside work and school, and took Nutly from an idea all the way to an App Store submission.</p>
-  <h4>The apps</h4>
+  <div class="shead"><span class="apps"><img src="nutly-icon.png" alt="" class="sq"><img src="slo-icon.png" alt="" class="sq"></span><div><div class="k" data-es="Capítulo 3 · Mar 2026 – Actualidad">Chapter 3 · Mar 2026 – Present</div><h3 id="storyT" data-es="Creando mis propias apps">Building my own apps</h3></div></div>
+  <p class="srole" data-es="Nutly y Slo">Nutly and Slo</p>
+  <h4 data-es="La historia">The story</h4>
+  <p data-es="En marzo de 2026 empecé a crear mis propias apps junto con el trabajo y la escuela, y llevé Nutly desde una idea hasta su envío a la App Store.">In March 2026 I started building my own apps alongside work and school, and took Nutly from an idea all the way to an App Store submission.</p>
+  <h4 data-es="Las apps">The apps</h4>
   <div class="apps2">
-    <div class="app2"><img src="nutly-icon.png" alt=""><b>Nutly</b><p>A personal finance app I built end to end in React Native and submitted to the App Store: 15+ Cloud Functions, a two-tier cache, 7 tabs and Face ID.</p></div>
-    <div class="app2"><img src="slo-icon.png" alt=""><b>Slo</b><p>A self-care app with a calm sloth companion for anxiety and sleep.</p></div>
+    <div class="app2"><img src="nutly-icon.png" alt=""><b>Nutly</b><p data-es="Una app de finanzas personales que construí de principio a fin en React Native y envié a la App Store: más de 15 Cloud Functions, un caché de dos niveles, 7 pestañas y Face ID.">A personal finance app I built end to end in React Native and submitted to the App Store: 15+ Cloud Functions, a two-tier cache, 7 tabs and Face ID.</p></div>
+    <div class="app2"><img src="slo-icon.png" alt=""><b>Slo</b><p data-es="Una app de autocuidado con un perezoso tranquilo como compañero para la ansiedad y el sueño.">A self-care app with a calm sloth companion for anxiety and sleep.</p></div>
   </div>
-  <a class="slink" href="#work" data-close>See them in my work →</a>
+  <a class="slink" href="#work" data-close data-es="Verlas en mis proyectos →">See them in my work →</a>
 </template>
 
+<script>
+// language: English by default, Spanish on request. Spanish text lives next to the English in data-es / data-es-<attribute>.
+var LANG = (function () {
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') return q; return localStorage.getItem('lang') === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; }
+})();
+function L(en, es) { return LANG === 'es' ? es : en; }
+function applyLang(scope) {
+  scope.querySelectorAll('[data-es]').forEach(function (el) {
+    if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+    el.innerHTML = LANG === 'es' ? el.dataset.es : el.dataset.en;
+  });
+  scope.querySelectorAll('*').forEach(function (el) {
+    for (var i = 0; i < el.attributes.length; i++) {
+      var a = el.attributes[i];
+      if (a.name.indexOf('data-es-') !== 0) continue;
+      var name = a.name.slice(8), keep = 'data-en-' + name;
+      if (!el.hasAttribute(keep)) el.setAttribute(keep, el.getAttribute(name) || '');
+      el.setAttribute(name, LANG === 'es' ? a.value : el.getAttribute(keep));
+    }
+  });
+}
+function setLang(l) {
+  LANG = l;
+  try { localStorage.setItem('lang', l); } catch (e) {}
+  document.documentElement.lang = l;
+  document.title = L('Jose Luis Portfolio', 'Portafolio de Jose Luis');
+  applyLang(document);
+  document.dispatchEvent(new Event('langchange'));
+}
+</script>
 <script>
 {
   const root = document.documentElement;
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // language toggle
+  document.getElementById('lng').addEventListener('click', () => setLang(LANG === 'es' ? 'en' : 'es'));
 
   // theme toggle
   const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
@@ -499,12 +542,36 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
     'Firebase': ['Platform', "Google's backend platform: sign-in, a real-time database and serverless functions.", 'Nutly, Tap2Work'],
     'Docker': ['Tool', 'Packages apps into containers so they run the same everywhere.', 'BudgetFixer']
   };
+  const INFO_ES = {
+    'Swift': ['El lenguaje de Apple para apps de iPhone, usado con SwiftUI.', 'Tap2Work, Slo'],
+    'TypeScript': ['JavaScript con tipos, que atrapa errores antes de que el código se ejecute.', 'App y backend de Nutly'],
+    'Python': ['Un lenguaje versátil para scripts, servicios, datos e IA.', 'Servicio OCR de BudgetFixer, práctica'],
+    'Java': ['Mi primer lenguaje de programación. Orientado a objetos y usado en todas partes, desde apps de escritorio hasta servidores.', 'Buscaminas, soluciones de NeetCode'],
+    'Go': ['El lenguaje rápido y de tipado estricto de Google para servicios de backend.', 'Motor de reglas de BudgetFixer'],
+    'C++': ['Un lenguaje de alto rendimiento para sistemas y algoritmos.', 'Cursos, lo sigo puliendo'],
+    'JavaScript': ['El lenguaje de la web, que corre en todos los navegadores.', 'DolceSunStays, BudgetFixer'],
+    'SQL': ['El lenguaje para consultar y organizar datos en bases de datos relacionales.', 'Bases de datos y trabajo con datos'],
+    'HTML': ['El lenguaje de marcado que estructura cada página web.', 'Este sitio, DolceSunStays'],
+    'CSS': ['Da estilo a las páginas web: diseño, color y animación.', 'Este sitio, incluida esta órbita'],
+    'OpenAI': ['Los modelos GPT de OpenAI, con los que construyo a través de la API de OpenAI.', 'Funciones de IA, ingeniería de prompts'],
+    'Claude': ['El modelo de IA de Anthropic, que uso para programar y para evaluar respuestas de modelos.', 'Desarrollo, evaluación de LLMs'],
+    'Gemini': ['La familia de modelos de IA de Google, y una de las IA que más uso, sobre todo en Google Antigravity.', 'Google Antigravity, evaluación de LLMs, prototipos'],
+    'React': ['Una biblioteca de JavaScript para crear interfaces con componentes reutilizables.', 'Nutly (React Native), BudgetFixer, DolceSunStays'],
+    'Next.js': ['Un framework de React para sitios web rápidos y listos para producción.', 'DolceSunStays'],
+    'Node.js': ['Ejecuta JavaScript y TypeScript en el servidor.', 'Cloud Functions de Nutly, DolceSunStays'],
+    'Expo': ['Herramientas para crear apps de React Native para iPhone y Android.', 'Nutly'],
+    'Flask': ['Un framework ligero de Python para servicios web.', 'Servicio OCR de BudgetFixer'],
+    'Firebase': ['La plataforma de backend de Google: inicio de sesión, base de datos en tiempo real y funciones serverless.', 'Nutly, Tap2Work'],
+    'Docker': ['Empaqueta apps en contenedores para que funcionen igual en todas partes.', 'BudgetFixer']
+  };
+  const KIND_ES = {Language: 'Lenguaje', Framework: 'Framework', AI: 'IA', Platform: 'Plataforma', Tool: 'Herramienta'};
+  const info = n => { const e = INFO[n] || ['', '', '']; const x = INFO_ES[n]; return LANG === 'es' && x ? [e[0], x[0], x[1]] : e; };
   const box = document.getElementById('orbit'), r1 = document.getElementById('r1'), r2 = document.getElementById('r2');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const inner = 10;
   const items = ICONS.map(([n, hex, d], i) => {
     const el = document.createElement('div');
-    el.className = 'ic'; el.dataset.n = n; el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', n + ': ' + (INFO[n] ? INFO[n][1] : ''));
+    el.className = 'ic'; el.dataset.n = n; el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', n + ': ' + info(n)[1]);
     el.innerHTML = hex === 'RAW' ? d : hex === 'SVG' ? `<svg viewBox="0 0 24 24">${d}</svg>` : hex === 'TEXT' ? `<svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="4" fill="#ff5a1f"/><text x="12" y="15.6" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="9.5" fill="#fff">${d}</text></svg>` : `<svg viewBox="0 0 24 24"><path fill="#${hex}" d="${d}"/></svg>`;
     if (i < inner) el.classList.add('lang');
     box.appendChild(el);
@@ -524,15 +591,16 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
   const show = it => {
     if (sel) sel.el.classList.remove('sel');
     sel = it; it.el.classList.add('sel'); box.classList.add('frozen');
-    const [kind, desc, used] = INFO[it.el.dataset.n] || ['', '', ''];
-    tip.innerHTML = `<div class="th"><b></b><em class="${kind === 'Language' ? 'l' : kind === 'Framework' ? 'f' : kind === 'AI' ? 'ai' : kind === 'Platform' ? 'p' : ''}"></em></div><p class="d"></p><p class="u"><span>Used in </span><i></i></p>`;
+    const [kind, desc, used] = info(it.el.dataset.n);
+    tip.innerHTML = `<div class="th"><b></b><em class="${kind === 'Language' ? 'l' : kind === 'Framework' ? 'f' : kind === 'AI' ? 'ai' : kind === 'Platform' ? 'p' : ''}"></em></div><p class="d"></p><p class="u"><span>${L('Used in ', 'Usado en ')}</span><i></i></p>`;
     tip.querySelector('b').textContent = it.el.dataset.n;
-    tip.querySelector('em').textContent = kind;
+    tip.querySelector('em').textContent = L(kind, KIND_ES[kind] || kind);
     tip.querySelector('.d').textContent = desc;
     tip.querySelector('.u i').textContent = used;
     placeTip(it); tip.classList.add('on');
   };
   const hide = () => { if (sel) sel.el.classList.remove('sel'); sel = null; tip.classList.remove('on'); box.classList.remove('frozen'); };
+  document.addEventListener('langchange', () => { hide(); items.forEach(it => it.el.setAttribute('aria-label', it.el.dataset.n + ': ' + info(it.el.dataset.n)[1])); });
   items.forEach(it => {
     it.el.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') show(it); });
     it.el.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && sel === it) hide(); });
@@ -631,7 +699,8 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
 
   // mini minesweeper
   const N = 8, M = 10, board = document.getElementById('mine'), msg = document.getElementById('mmsg');
-  let mines, open, flag, over, started;
+  let mines, open, flag, over, started, say = () => '';
+  const note = f => { say = f; msg.textContent = f(); };
   const idx = (r, c) => r * N + c;
   const near = i => { const r = Math.floor(i / N), c = i % N, out = [];
     for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
@@ -641,7 +710,7 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
   const reset = () => {
     mines = new Set(); open = new Set(); flag = new Set(); over = false; started = false;
     board.innerHTML = Array.from({length: N * N}, (_, i) => `<button class="cell" type="button" data-i="${i}"></button>`).join('');
-    msg.textContent = '8×8, 10 mines. Right-click or long-press to flag.';
+    note(() => L('8×8, 10 mines. Right-click or long-press to flag.', '8×8, 10 minas. Clic derecho o mantén presionado para poner una bandera.'));
     paint();
   };
   const place = safe => { const keep = new Set([safe, ...near(safe)]);
@@ -650,7 +719,7 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
     const i = +b.dataset.i, boom = over && mines.has(i);
     b.className = 'cell' + (open.has(i) ? ' open' : '') + (flag.has(i) && !open.has(i) ? ' flag' : '') + (boom ? ' boom' : '');
     b.textContent = boom ? '✱' : open.has(i) ? (count(i) || '') : flag.has(i) ? '⚑' : '';
-    b.setAttribute('aria-label', `Row ${Math.floor(i / N) + 1}, column ${i % N + 1}: ` + (boom ? 'mine' : open.has(i) ? count(i) + ' nearby' : flag.has(i) ? 'flagged' : 'hidden'));
+    b.setAttribute('aria-label', L(`Row ${Math.floor(i / N) + 1}, column ${i % N + 1}: `, `Fila ${Math.floor(i / N) + 1}, columna ${i % N + 1}: `) + (boom ? L('mine', 'mina') : open.has(i) ? count(i) + L(' nearby', ' cerca') : flag.has(i) ? L('flagged', 'con bandera') : L('hidden', 'oculta')));
   });
   const reveal = i => { const stack = [i];
     while (stack.length) { const j = stack.pop(); if (open.has(j) || flag.has(j)) continue; open.add(j);
@@ -658,11 +727,11 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
   const tap = i => {
     if (over || flag.has(i)) return;
     if (!started) { place(i); started = true; }
-    if (mines.has(i)) { over = true; msg.textContent = 'Boom. Try again?'; }
-    else { reveal(i); if (open.size === N * N - M) { over = true; msg.textContent = 'Cleared it. Nice!'; } }
+    if (mines.has(i)) { over = true; note(() => L('Boom. Try again?', '¡Bum! ¿Lo intentas otra vez?')); }
+    else { reveal(i); if (open.size === N * N - M) { over = true; note(() => L('Cleared it. Nice!', '¡Lo despejaste! ¡Bien hecho!')); } }
     paint();
   };
-  const toggle = i => { if (over || open.has(i)) return; flag.has(i) ? flag.delete(i) : flag.add(i); msg.textContent = `${M - flag.size} mines left to flag.`; paint(); };
+  const toggle = i => { if (over || open.has(i)) return; flag.has(i) ? flag.delete(i) : flag.add(i); const left = M - flag.size; note(() => L(`${left} mines left to flag.`, `Quedan ${left} minas por marcar.`)); paint(); };
   let hold, held = false;
   board.addEventListener('click', e => { const b = e.target.closest('.cell'); if (!b) return; if (held) { held = false; return; } tap(+b.dataset.i); });
   board.addEventListener('contextmenu', e => { const b = e.target.closest('.cell'); if (!b) return; e.preventDefault(); toggle(+b.dataset.i); });
@@ -670,6 +739,7 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
     hold = setTimeout(() => { held = true; toggle(+b.dataset.i); }, 450); }, {passive: true});
   board.addEventListener('touchend', () => clearTimeout(hold));
   document.getElementById('mreset').addEventListener('click', reset);
+  document.addEventListener('langchange', () => { msg.textContent = say(); paint(); });
   reset();
 }
 
@@ -679,6 +749,7 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
   const open = name => {
     const t = document.getElementById('t-' + name); if (!t) return;
     body.replaceChildren(t.content.cloneNode(true));
+    applyLang(body);
     dlg.classList.toggle('wide', name === 'resume');
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
@@ -690,7 +761,9 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); if (e.target.closest('[data-close]')) close(); });
   document.querySelectorAll('[data-story]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(a.dataset.story); }));
   const fromHash = () => { const m = location.hash.match(/^#story-(\w+)$/); if (m) open(m[1]); };
-  addEventListener('hashchange', fromHash); fromHash();
+  addEventListener('hashchange', fromHash);
+  if (LANG === 'es') setLang('es');
+  fromHash();
 
   // contact form: sent through Web3Forms, so my email address never appears on this page
   const FORM_KEY = 'c03e4e6b-4820-4897-bcac-bf28ec5450d3';
@@ -700,18 +773,18 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
     const st = f.querySelector('.fstat'), btn = f.querySelector('button[type=submit]');
     const say = (txt, cls) => { st.textContent = txt; st.className = 'fstat ' + (cls || ''); };
     if (f.elements.botcheck.checked) return;
-    if (FORM_KEY.startsWith('YOUR_')) { say('The form isn\'t connected yet. Please message me on LinkedIn for now.', 'err'); return; }
-    btn.disabled = true; say('Sending…');
+    if (FORM_KEY.startsWith('YOUR_')) { say(L('The form isn\'t connected yet. Please message me on LinkedIn for now.', 'El formulario aún no está conectado. Por ahora, escríbeme por LinkedIn.'), 'err'); return; }
+    btn.disabled = true; say(L('Sending…', 'Enviando…'));
     try {
       const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-        body: JSON.stringify({access_key: FORM_KEY, subject: 'New message from your portfolio', from_name: 'Portfolio contact form',
+        body: JSON.stringify({access_key: FORM_KEY, subject: 'New message from your portfolio' + (LANG === 'es' ? ' (in Spanish)' : ''), from_name: 'Portfolio contact form',
           name: f.elements.name.value, email: f.elements.email.value, replyto: f.elements.email.value, message: f.elements.message.value})
       });
       const d = await r.json();
       if (!d.success) throw new Error(d.message);
-      f.reset(); say('Thanks! Your message is on its way. I\'ll get back to you soon.', 'ok');
-    } catch { say('Something went wrong. Please try again, or message me on LinkedIn.', 'err'); }
+      f.reset(); say(L('Thanks! Your message is on its way. I\'ll get back to you soon.', '¡Gracias! Tu mensaje va en camino. Te responderé pronto.'), 'ok');
+    } catch { say(L('Something went wrong. Please try again, or message me on LinkedIn.', 'Algo salió mal. Inténtalo de nuevo o escríbeme por LinkedIn.'), 'err'); }
     finally { btn.disabled = false; }
   });
 })();
