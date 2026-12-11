@@ -202,6 +202,8 @@ html:has(.story[open]){overflow:hidden}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .fact b{font-family:"Plus Jakarta Sans";font-size:17px;display:block;margin-bottom:2px}
 .fact span{color:var(--soft);font-size:15px}
+.fact.edu{display:flex;align-items:center;gap:16px}
+.fact.edu img{width:52px;height:52px;border-radius:13px;flex:none;box-shadow:0 4px 12px -4px rgba(0,0,0,.35)}
 .cta{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
 .cta p{color:color-mix(in srgb,var(--bg) 72%,var(--ink));font-size:18px;margin-top:14px}
 .cta .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,var(--ink))}
@@ -360,7 +362,7 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
     <p class="sub">I'm curious, I like where creativity meets logic, and I learn fastest by building real things.</p>
     <p style="color:var(--soft)">I study computer science with a concentration in software engineering. My work at Handshake gives me an inside look at how large language models are trained and evaluated, and I bring that into the apps I build.</p>
     <div class="facts" style="margin-top:20px">
-      <div class="fact"><b>Education</b><span>CUNY Lehman College, Bronx, NY. B.S. in Computer Science, Software Engineering concentration. Expected December 2027.</span></div>
+      <div class="fact edu"><img src="lehman.png" alt="Lehman College" width="128" height="128" loading="lazy"><div><b>Education</b><span>CUNY Lehman College, Bronx, NY. B.S. in Computer Science, Software Engineering concentration. Expected December 2027.</span></div></div>
       <div class="fact"><b>Certifications</b><span>Machine Learning (AWS) · Model Validation Expert 2 (Handshake)</span></div>
     </div>
   </div>
