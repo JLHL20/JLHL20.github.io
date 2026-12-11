@@ -122,6 +122,10 @@ header,section,footer{position:relative;z-index:1}header:has(.tip.on){z-index:4}
 .card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;padding:32px}
 .kind{font-size:13.5px;color:var(--soft);font-weight:500}
 .card p{color:var(--soft);margin:0}
+.algo{flex:1;display:flex;align-items:center;justify-content:center;gap:18px;padding:14px 0}
+.algo a{width:88px;height:88px;border-radius:22px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);transition:transform .2s}
+.algo a:hover{transform:translateY(-3px) rotate(-3deg)}
+.algo img{width:58px;height:58px;object-fit:contain}
 .rt{color:var(--ink);font-weight:600}
 .shot{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-bottom:18px}
 .story{width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 40px);padding:0;border:1px solid var(--line);border-radius:26px;background:var(--card);color:var(--ink);box-shadow:0 40px 90px -30px rgba(0,0,0,.65);overflow:auto;overscroll-behavior:contain}
@@ -341,6 +345,7 @@ footer{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px
       <div class="kind">Practice · Java, Python</div>
       <h3>Algorithms in the open</h3>
       <p>I practice problem-solving every week and keep it public: my NeetCode solutions, plus a repo that syncs my accepted answers automatically.</p>
+      <div class="algo"><a href="https://github.com/JLHL20/neetcode-submissions" target="_blank" rel="noopener" title="My NeetCode solutions"><img src="neetcode.png" alt="NeetCode" width="200" height="200" loading="lazy"></a><a href="https://leetcode.com/jlhl20" target="_blank" rel="noopener" title="My LeetCode profile"><img src="leetcode.png" alt="LeetCode" width="256" height="256" loading="lazy"></a></div>
       <div class="tags"><span class="tag">Data structures</span><span class="tag">Algorithms</span><span class="tag">LeetCode</span><span class="tag">HackerRank</span></div>
       <a class="more" href="https://github.com/JLHL20/neetcode-submissions" target="_blank" rel="noopener">NeetCode submissions →</a>
       <a class="more" href="https://github.com/JLHL20/code-sync" target="_blank" rel="noopener">code-sync →</a>
